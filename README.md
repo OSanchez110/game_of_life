@@ -10,20 +10,21 @@ Each cell has 8 neighbours. On every generation:
 - Every other cell dies or stays dead.
 
 ## Build & run
-Requires a C++20 compiler (tested with g++ 15).
+Requires CMake ≥ 3.20 and a C++20 compiler (tested with g++ 15).
 ```bash
-mkdir -p build
-g++ -std=c++20 -Wall -Wextra -g src/main.cpp src/Grid.cpp -o build/life
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release   # or Debug
+cmake --build build
 ./build/life    # Ctrl+C to quit
 ```
 The program starts with a glider on a 40×20 board and animates it in the terminal (`#` alive, `.` dead) at 100 ms per generation.
 
 ## Project structure
 ```
-src/
-├── Grid.h     # Grid class interface
-├── Grid.cpp   # Rules, neighbour counting, rendering
-└── main.cpp   # Initial pattern and animation loop
+├── CMakeLists.txt   # Build configuration
+└── src/
+    ├── Grid.h       # Grid class interface
+    ├── Grid.cpp     # Rules, neighbour counting, rendering
+    └── main.cpp     # Initial pattern and animation loop
 ```
 
 ## Design decisions
@@ -32,3 +33,7 @@ src/
 - **Flat `std::vector<uint8_t>`.** Cells are stored in a single contiguous array indexed by `y * width + x`, which is cache-friendly and avoids the allocations of `vector<vector<…>>`. `uint8_t` is used instead of `vector<bool>`, whose bit-packed specialisation cannot return real references and is slower to access; it also lets neighbours be counted by direct addition.
 - **Encapsulation.** Board state is private; it is only accessed through `get()`/`set()`, which apply the wrapping. `const` methods guarantee that querying and printing never modify the board.
 - **Rendering decoupled from the rules.** `Grid` knows nothing about timing or screen clearing; the animation loop lives in `main.cpp`, so a graphical renderer can replace it later without touching the simulation.
+- **Target-based CMake.** Standard, warnings and options are set per target (`target_*` commands) rather than globally. GNU extensions are disabled (`-std=c++20`, not `gnu++20`) so the code stays portable across compilers.
+
+## License
+[MIT](LICENSE)

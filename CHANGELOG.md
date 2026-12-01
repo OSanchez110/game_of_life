@@ -1,6 +1,19 @@
 # Changelog
 All notable changes to this project are documented here. Format based on [Keep a Changelog](https://keepachangelog.com/).
 
+## [Unreleased]
+### Added
+- CMake build system (≥ 3.20): Debug/Release build types, `compile_commands.json` for IDEs.
+- MIT License.
+
+### Changed
+- README build instructions now use CMake instead of a manual `g++` command.
+
+### Learned
+- CMake basics: configure vs build steps, out-of-source builds, targets and `target_*` commands, `PRIVATE`.
+- Build types and their default flags (`CMAKE_CXX_FLAGS_<TYPE>`), `-DNDEBUG` disabling `assert()`.
+- `CXX_EXTENSIONS OFF` to avoid non-standard `gnu++20`; `if()` vs generator expressions.
+
 ## [v0.1] — 2026-11-26 · Terminal version
 ### Added
 - `Grid` class: fixed-size toroidal board with double buffering.
